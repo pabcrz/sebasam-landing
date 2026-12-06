@@ -1,12 +1,19 @@
 ---
 import { business, navigation } from '../content/business';
 import { brand } from '../content/brand';
+interface Props {
+  /** The page has a large logo in its hero: the header brand stays hidden while that logo is visible. */
+  heroLogo?: boolean;
+}
+const { heroLogo = false } = Astro.props;
 ---
 
-<header class="site-header">
+<header class="site-header" data-hero-page={heroLogo ? '' : undefined}>
   <div class="site-header__inner container">
     <a class="brand-link" href="/" aria-label="Inicio de SEBASAM">
-      {brand.lockup ? (
+      {brand.lockup && heroLogo && brand.shortMark ? (
+        <img class="brand-short" src={brand.shortMark} alt={business.brand} height="38" />
+      ) : brand.lockup ? (
         <img class="brand-lockup" src={brand.lockup} alt={business.brand} height="42" />
       ) : (
         <>
@@ -67,6 +74,23 @@ import { brand } from '../content/brand';
     font-size: 1rem;
     font-weight: 900;
     letter-spacing: 0.04em;
+  }
+
+  .brand-link .brand-short {
+    width: auto;
+    height: 38px;
+  }
+
+  /* With JS, the brand is hidden on hero pages until the hero logo scrolls out of view. */
+  :global(html.js) .site-header[data-hero-page] .brand-link {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+  }
+
+  :global(html.js) .site-header[data-hero-page].is-brand-visible .brand-link {
+    opacity: 1;
+    pointer-events: auto;
   }
 
   .brand-link .brand-lockup {
@@ -228,3 +252,22 @@ import { brand } from '../content/brand';
     }
   }
 </style>
+
+<script is:inline>
+  document.documentElement.classList.add('js');
+  document.addEventListener('DOMContentLoaded', function () {
+    var header = document.querySelector('.site-header[data-hero-page]');
+    var hero = document.querySelector('[data-hero-logo]');
+    if (!header || !hero || !('IntersectionObserver' in window)) {
+      if (header) header.classList.add('is-brand-visible');
+      return;
+    }
+    // Header is ~72px tall and sticky: count the hero logo as hidden once it slides under it.
+    new IntersectionObserver(
+      function (entries) {
+        header.classList.toggle('is-brand-visible', !entries[entries.length - 1].isIntersecting);
+      },
+      { rootMargin: '-72px 0px 0px 0px' }
+    ).observe(hero);
+  });
+</script>

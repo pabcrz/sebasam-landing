@@ -23,6 +23,10 @@ export const brand = {
   file: (name: string) => `/brand/${variant}/${name}`,
   /** The outlined lockup image replaces mark + text only for the new artwork with the Nunito Sans wordmark. */
   lockup: variant === 'new' && wordmark === 'nunito' ? `/brand/${variant}/lockup/sebasam-logotipo-horizontal-azul.svg` : null,
+  /** Nunito lockup assets; null when the active combination has none (legacy, or new with Inter). */
+  stackedLockup: variant === 'new' && wordmark === 'nunito' ? `/brand/${variant}/lockup/sebasam-logotipo-stacked-azul.svg` : null,
+  footerLockup: variant === 'new' && wordmark === 'nunito' ? `/brand/${variant}/lockup/sebasam-logotipo-horizontal-blanco.svg` : null,
+  shortMark: variant === 'new' && wordmark === 'nunito' ? `/brand/${variant}/lockup/sebasam-marca-corta-azul.svg` : null,
   /** The legacy set never had an SVG favicon or PWA icons. */
   hasPwaIcons: variant === 'new',
 };
