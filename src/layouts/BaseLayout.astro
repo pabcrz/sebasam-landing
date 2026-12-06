@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { business, routeUrl } from '../content/business';
+import { brand } from '../content/brand';
 
 interface Props {
   title: string;
@@ -32,10 +33,10 @@ const jsonLdItems = Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [];
     <meta name="twitter:card" content="summary" />
 
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="manifest" href="/site.webmanifest" />
+    {brand.hasPwaIcons && <link rel="icon" type="image/svg+xml" href={brand.file('favicon.svg')} />}
+    <link rel="icon" type="image/png" sizes="32x32" href={brand.file('favicon-32x32.png')} />
+    <link rel="apple-touch-icon" href={brand.file('apple-touch-icon.png')} />
+    {brand.hasPwaIcons && <link rel="manifest" href="/site.webmanifest" />}
     <meta name="theme-color" content="#004aad" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />

@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import ContactActions from '../components/ContactActions.astro';
 import BusinessHours from '../components/BusinessHours.astro';
 import { autoRepairJsonLd, business } from '../content/business';
+import { brand } from '../content/brand';
 
 const title = 'Información de contacto | SEBASAM';
 const description = 'Tarjeta pública de SEBASAM con WhatsApp, teléfono, dirección, horarios y Google Maps.';
@@ -12,7 +13,7 @@ const description = 'Tarjeta pública de SEBASAM con WhatsApp, teléfono, direcc
   <main id="contenido" class="info-page">
     <article class="info-card surface technical-grid" aria-labelledby="info-title">
       <header class="info-card__header">
-        <img src="/brand/sebasam-logo-light-192.png" alt={business.brand} width="150" height="150" />
+        <img src={brand.file('sebasam-logo-light-192.png')} alt={business.brand} width="150" height="150" />
         <div>
           <p class="eyebrow">Tarjeta pública</p>
           <h1 id="info-title">{business.brand}</h1>

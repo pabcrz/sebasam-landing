@@ -1,12 +1,19 @@
 ---
 import { business, navigation } from '../content/business';
+import { brand } from '../content/brand';
 ---
 
 <header class="site-header">
   <div class="site-header__inner container">
     <a class="brand-link" href="/" aria-label="Inicio de SEBASAM">
-      <img src="/brand/sebasam-mark-192.png" alt="" width="42" height="42" />
-      <span>{business.brand}</span>
+      {brand.lockup ? (
+        <img class="brand-lockup" src={brand.lockup} alt={business.brand} height="42" />
+      ) : (
+        <>
+          <img src={brand.file('sebasam-mark-192.png')} alt="" width="42" height="42" />
+          <span>{business.brand}</span>
+        </>
+      )}
     </a>
     <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-controls="site-navigation" />
     <label for="nav-toggle" class="nav-toggle-label">
@@ -60,6 +67,11 @@ import { business, navigation } from '../content/business';
     font-size: 1rem;
     font-weight: 900;
     letter-spacing: 0.04em;
+  }
+
+  .brand-link .brand-lockup {
+    width: auto;
+    height: 42px;
   }
 
   .brand-link img {
