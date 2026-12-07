@@ -2,8 +2,8 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ContactActions from '../components/ContactActions.astro';
 import BusinessHours from '../components/BusinessHours.astro';
+import HeroLogo from '../components/HeroLogo.astro';
 import { autoRepairJsonLd, business } from '../content/business';
-import { brand } from '../content/brand';
 
 const title = 'Información de contacto | SEBASAM';
 const description = 'Tarjeta pública de SEBASAM con WhatsApp, teléfono, dirección, horarios y Google Maps.';
@@ -13,10 +13,10 @@ const description = 'Tarjeta pública de SEBASAM con WhatsApp, teléfono, direcc
   <main id="contenido" class="info-page">
     <article class="info-card surface technical-grid" aria-labelledby="info-title">
       <header class="info-card__header">
-        <img src={brand.file('sebasam-logo-light-192.png')} alt={business.brand} width="150" height="150" />
-        <div>
+        <HeroLogo class="info-logo" />
+        <div class="info-card__intro">
           <p class="eyebrow">Tarjeta pública</p>
-          <h1 id="info-title">{business.brand}</h1>
+          <h1 id="info-title" class="visually-hidden">{business.brand}</h1>
           <p>{business.descriptor}</p>
         </div>
       </header>
@@ -70,18 +70,22 @@ const description = 'Tarjeta pública de SEBASAM con WhatsApp, teléfono, direcc
     margin-bottom: 1.5rem;
   }
 
-  .info-card__header img {
-    width: 118px;
-    height: 118px;
-    object-fit: contain;
+  .info-card__header {
+    justify-items: center;
+    text-align: center;
   }
 
-  h1 {
-    margin: 0;
-    color: var(--color-navy-900);
-    font-size: clamp(2.8rem, 14vw, 5rem);
-    line-height: 0.9;
-    letter-spacing: -0.08em;
+  .info-card__header :global(.info-logo) {
+    width: min(100%, 360px);
+  }
+
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 
   .info-card__header p:not(.eyebrow),
@@ -115,12 +119,5 @@ const description = 'Tarjeta pública de SEBASAM con WhatsApp, teléfono, direcc
     margin: 0 0 0.75rem;
     color: var(--color-navy-900);
     font-size: 1rem;
-  }
-
-  @media (min-width: 560px) {
-    .info-card__header {
-      grid-template-columns: auto 1fr;
-      align-items: center;
-    }
   }
 </style>
