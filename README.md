@@ -37,6 +37,17 @@ El comando muestra en la terminal la dirección del servidor de desarrollo.
 | `pnpm build` | Genera el sitio estático en `dist/`. |
 | `pnpm preview` | Sirve localmente la compilación de producción. |
 
+## Marca: íconos y logos
+
+Los archivos viven en `public/brand/new/` (arte nuevo) y `public/brand/legacy/` (arte anterior). Dos variables de compilación eligen qué se usa; si no se definen, aplica `new` con `nunito`:
+
+| Variable | Valores | Efecto |
+|---|---|---|
+| `PUBLIC_BRAND_VARIANT` | `new`, `legacy` | `legacy` regresa a los íconos y logos anteriores. |
+| `PUBLIC_BRAND_WORDMARK` | `nunito`, `inter` | Con `new`: `nunito` usa el logotipo completo con la letra de Nunito Sans; `inter` usa el logo nuevo con el texto en Inter, como antes. |
+
+Ejemplo: `PUBLIC_BRAND_VARIANT=new PUBLIC_BRAND_WORDMARK=inter pnpm run build`. Los valores por defecto se pueden cambiar en `src/content/brand.ts`.
+
 ## Estructura
 
 Las páginas y componentes Astro reutilizan los datos comerciales centralizados en `src/content/business.ts`. La estructura actual incluye `/`, `/info` y `/muelles`, con plantilla base, encabezado, pie de página, acciones de contacto y horarios compartidos; está descrita en [`docs/architecture.md`](docs/architecture.md).

@@ -1,3 +1,5 @@
+import { brand } from './brand';
+
 const siteUrl = 'https://www.sebasam.online';
 
 export const business = {
@@ -8,8 +10,8 @@ export const business = {
   trustExplanation:
     'No cambiamos piezas por cambiar. Revisamos cada caso, explicamos las opciones y buscamos la mejor solución según las necesidades y el presupuesto del cliente.',
   url: siteUrl,
-  logo: '/brand/sebasam-logo-dark.png',
-  mark: '/brand/sebasam-mark-dark.png',
+  logo: brand.file('sebasam-logo-dark.png'),
+  mark: brand.file('sebasam-mark-dark.png'),
   contacts: {
     whatsapp: {
       label: '55 3623 9346',
