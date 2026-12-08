@@ -1,12 +1,17 @@
 ---
 import { business } from '../content/business';
+import { brand } from '../content/brand';
 ---
 
 <footer class="site-footer">
   <div class="site-footer__inner container">
     <div>
       <a class="footer-brand" href="/" aria-label="Inicio de SEBASAM">
-        <img src="/brand/sebasam-logo-dark-192.png" alt={business.brand} width="120" height="120" />
+        {brand.footerLockup ? (
+          <img class="footer-lockup" src={brand.footerLockup} alt={business.brand} height="48" />
+        ) : (
+          <img src={brand.file('sebasam-logo-dark-192.png')} alt={business.brand} width="120" height="120" />
+        )}
       </a>
       <p>{business.descriptor}</p>
     </div>
@@ -34,6 +39,11 @@ import { business } from '../content/business';
     display: inline-flex;
     min-height: 44px;
     align-items: center;
+  }
+
+  .footer-brand .footer-lockup {
+    width: auto;
+    height: 48px;
   }
 
   .footer-brand img {

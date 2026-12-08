@@ -1,0 +1,53 @@
+---
+import { business } from '../content/business';
+import { brand } from '../content/brand';
+
+interface Props {
+  class?: string;
+}
+const { class: className = '' } = Astro.props;
+---
+
+<div class:list={['hero-logo-block', className]} data-hero-logo>
+  {
+    brand.stackedLockup ? (
+      <img class="hero-logo-block__img" src={brand.stackedLockup} alt={business.brand} width="520" height="280" />
+    ) : (
+      <>
+        <img
+          class="hero-logo-block__img"
+          src={brand.file('sebasam-logo-light-680.png')}
+          srcset={`${brand.file('sebasam-logo-light-192.png')} 192w, ${brand.file('sebasam-logo-light-680.png')} 680w`}
+          sizes="(max-width: 680px) 100vw, 680px"
+          alt={brand.variant === 'new' ? '' : business.brand}
+          width="520"
+          height="220"
+        />
+        {brand.variant === 'new' && <span class="hero-logo-block__text">{business.brand}</span>}
+      </>
+    )
+  }
+</div>
+
+<style>
+  .hero-logo-block {
+    display: grid;
+    justify-items: center;
+    gap: 0.5rem;
+    width: min(100%, 520px);
+  }
+
+  .hero-logo-block__img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .hero-logo-block__text {
+    color: var(--color-navy-900);
+    font-size: clamp(1.75rem, 6vw, 2.5rem);
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    line-height: 1;
+  }
+</style>

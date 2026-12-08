@@ -1,3 +1,5 @@
+import { brand } from './brand';
+
 const siteUrl = 'https://www.sebasam.online';
 
 export const business = {
@@ -8,8 +10,8 @@ export const business = {
   trustExplanation:
     'No cambiamos piezas por cambiar. Revisamos cada caso, explicamos las opciones y buscamos la mejor solución según las necesidades y el presupuesto del cliente.',
   url: siteUrl,
-  logo: '/brand/sebasam-logo-dark.png',
-  mark: '/brand/sebasam-mark-dark.png',
+  logo: brand.file('sebasam-logo-dark.png'),
+  mark: brand.file('sebasam-mark-dark.png'),
   contacts: {
     whatsapp: {
       label: '55 3623 9346',
@@ -100,12 +102,12 @@ export const muelles = {
     {
       question: '¿Cada cuánto conviene revisar los muelles?',
       answer:
-        'Depende del uso y la carga. En unidades de trabajo conviene revisarlos en cada servicio programado; si notás altura baja, golpes o inestabilidad, acercate antes.',
+        'Depende del uso y la carga. En unidades de trabajo conviene revisarlos en cada servicio programado; si notas altura baja, golpes o inestabilidad, acércate antes.',
     },
     {
       question: '¿Cómo pido una cotización?',
       answer:
-        'Mandá un mensaje por WhatsApp con el modelo de tu unidad y lo que necesitás. Revisamos el caso, explicamos las opciones y coordinamos la visita al taller.',
+        'Manda un mensaje por WhatsApp con el modelo de tu unidad y lo que necesitas. Revisamos el caso, explicamos las opciones y coordinamos la visita al taller.',
     },
   ],
 } as const;

@@ -1,4 +1,6 @@
 ---
+import HeroLogo from '../components/HeroLogo.astro';
+import { brand } from '../content/brand';
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
@@ -21,7 +23,7 @@ const description = muelles.description;
   pathname="/muelles"
   jsonLd={[muellesServiceJsonLd("/muelles"), autoRepairJsonLd("/muelles")]}
 >
-  <Header />
+  <Header heroLogo />
   <main id="contenido">
     <section class="section" style="padding-block: clamp(1.5rem, 4vw, 3rem) 0">
       <div class="container split-heading">
@@ -29,15 +31,7 @@ const description = muelles.description;
           <div>
             <h1 class="section-title">Servicio de muelles</h1>
           </div>
-          <img
-            class="muelles-logo"
-            src="/brand/sebasam-logo-light-680.png"
-            srcset="/brand/sebasam-logo-light-192.png 192w, /brand/sebasam-logo-light-680.png 680w"
-            sizes="(max-width: 680px) 100vw, 680px"
-            alt={business.brand}
-            width="520"
-            height="220"
-          />
+          <HeroLogo class="muelles-logo" />
         </div>
         <div class="hero-copy">
           <p class="section-copy">{muelles.intro}</p>
@@ -86,9 +80,9 @@ const description = muelles.description;
       <div class="container contact-layout">
         <div>
           <p class="eyebrow">Contacto</p>
-          <h2 class="section-title">Cotizá tu servicio de muelles.</h2>
+          <h2 class="section-title">Cotiza tu servicio de muelles.</h2>
           <p class="section-copy">
-            Mandá un mensaje por WhatsApp con el modelo de tu unidad y empezá
+            Manda un mensaje por WhatsApp con el modelo de tu unidad y empieza
             hoy mismo.
           </p>
           <ContactActions />
@@ -117,7 +111,7 @@ const description = muelles.description;
     gap: clamp(1.25rem, 4vw, 0.5rem);
   }
 
-  .muelles-logo {
+  :global(.muelles-logo) {
     display: block;
     width: min(100%, 520px);
     height: auto;
