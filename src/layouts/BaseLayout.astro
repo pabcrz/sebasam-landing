@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import Analytics from '@vercel/analytics/astro';
 import { business, routeUrl } from '../content/business';
 import { brand } from '../content/brand';
 
@@ -87,5 +88,6 @@ const jsonLdItems = Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [];
     <div class="site-shell">
       <slot />
     </div>
+    <Analytics />
   </body>
 </html>
